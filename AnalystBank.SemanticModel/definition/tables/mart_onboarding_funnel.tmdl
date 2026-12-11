@@ -1,0 +1,52 @@
+table mart_onboarding_funnel
+	lineageTag: 2d6a0fde-e678-48b3-b2ff-ba9d22b77ad2
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: ddf1bf57-d696-4dd3-988e-d85e3c5f058b
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column step_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 05c0d904-5d47-4194-8384-b68216d6d4c8
+		summarizeBy: sum
+		sourceColumn: step_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column funnel_step
+		dataType: string
+		lineageTag: 37dd4977-d49d-4ab2-9ff3-60234f322bf1
+		summarizeBy: none
+		sourceColumn: funnel_step
+		sortByColumn: step_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column users
+		dataType: int64
+		formatString: 0
+		lineageTag: a59733c5-7f6a-43bd-a7fe-edaf74964302
+		summarizeBy: sum
+		sourceColumn: users
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_onboarding_funnel = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\marts\mart_onboarding_funnel.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"acquisition_channel", type text}, {"step_order", Int64.Type}, {"funnel_step", type text}, {"users", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "705272b1a2625ed39687",
+  "position": {
+    "x": 496,
+    "y": 128,
+    "z": 500,
+    "height": 136,
+    "width": 452,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CASA Dormancy Rate %"
+                }
+              },
+              "queryRef": "_Measures.CASA Dormancy Rate %",
+              "nativeQueryRef": "CASA Dormancy Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

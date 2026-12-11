@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "f43e561df3315a8197c0",
+  "position": {
+    "x": 968,
+    "y": 128,
+    "z": 600,
+    "height": 136,
+    "width": 452,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Bill Payment Failure Rate %"
+                }
+              },
+              "queryRef": "_Measures.Bill Payment Failure Rate %",
+              "nativeQueryRef": "Bill Payment Failure Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

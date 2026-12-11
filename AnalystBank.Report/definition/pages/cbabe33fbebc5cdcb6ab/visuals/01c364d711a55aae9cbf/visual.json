@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "01c364d711a55aae9cbf",
+  "position": {
+    "x": 24,
+    "y": 128,
+    "z": 400,
+    "height": 136,
+    "width": 452,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total AUM Balance (Bn VND)"
+                }
+              },
+              "queryRef": "_Measures.Total AUM Balance (Bn VND)",
+              "nativeQueryRef": "Total AUM Balance (Bn VND)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

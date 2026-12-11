@@ -1,0 +1,121 @@
+table raw_customers
+	isHidden
+	lineageTag: 2b9518a6-822f-430e-81c4-f956327c3ac1
+
+	column customer_id
+		dataType: string
+		lineageTag: cb87a12d-84c3-4329-ad83-0137f0e9029a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: d342cce2-7ea7-42d8-8253-9c6e705ef909
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 8aebd4fb-285f-4dcd-9cb5-6e6edd03b3e5
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 69a95d1c-1787-48fd-bc5d-803c04090ba0
+		summarizeBy: sum
+		sourceColumn: birth_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: 9b9a6e9a-61dc-4109-82a2-1e3481e02819
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 2dbb6a92-0cc7-4567-bc72-ad449bf0fb73
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupation_segment
+		dataType: string
+		lineageTag: 70601b89-0531-42b2-b81e-5fb0f46a2f42
+		summarizeBy: none
+		sourceColumn: occupation_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_income_tier
+		dataType: string
+		lineageTag: 9b13eb38-9acc-419b-9470-5b6f0861d9f9
+		summarizeBy: none
+		sourceColumn: monthly_income_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: ba8cb5bd-72a5-4437-8879-65ce6fb45895
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column onboarding_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e63b8c3-7126-4c7c-9d36-61b192092f77
+		summarizeBy: none
+		sourceColumn: onboarding_date
+
+		variation Variation
+			isDefault
+			relationship: 53b1bc07-3549-4fbe-9f4b-6c605587654a
+			defaultHierarchy: LocalDateTable_fc61dba2-19ad-4db8-afdb-a7eb994ddf2b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column kyc_status
+		dataType: string
+		lineageTag: 1e8ca0a0-fe66-4a85-bdcf-aab6d506acdf
+		summarizeBy: none
+		sourceColumn: kyc_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column referral_code_used
+		dataType: string
+		lineageTag: 08a25853-9432-434f-a41b-686da7dc6dc2
+		summarizeBy: none
+		sourceColumn: referral_code_used
+
+		annotation SummarizationSetBy = Automatic
+
+	partition raw_customers = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\raw\raw_customers.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"customer_id", type text}, {"full_name", type text}, {"gender", type text}, {"birth_year", Int64.Type}, {"age_group", type text}, {"city", type text}, {"occupation_segment", type text}, {"monthly_income_tier", type text}, {"acquisition_channel", type text}, {"onboarding_date", type date}, {"kyc_status", type text}, {"referral_code_used", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,105 @@
+table raw_campaigns
+	lineageTag: ca367a23-3f61-4cf0-9f76-cabcb7c32c0d
+
+	column campaign_id
+		dataType: string
+		lineageTag: 45d65bbd-559e-43b0-8f73-60f09526a017
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_name
+		dataType: string
+		lineageTag: 93ee3704-1ce8-47a3-97f7-c19aff56ac38
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_type
+		dataType: string
+		lineageTag: 9cc42620-a1ec-4e9f-9d28-5d414400f801
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_segment
+		dataType: string
+		lineageTag: ee6efa46-1bb8-4e25-85d9-4ba37e3788dd
+		summarizeBy: none
+		sourceColumn: target_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 7916b26e-8086-4711-bd7e-c50e41b5c490
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59c9ad64-911b-4914-aff6-3f8e16c077be
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: df945c02-2102-4acb-b5d8-415590cda541
+			defaultHierarchy: LocalDateTable_b33cab35-5269-40d3-b883-6a1e848bd6c4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79eb4574-1f82-41ed-9876-d5f456131690
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 27861396-2f5d-4639-9119-2c30595404d4
+			defaultHierarchy: LocalDateTable_cf9149d6-3a0f-4163-ba35-567b404373d5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column budget_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: b7a12399-2f0f-43d4-890f-9dca78fb9b94
+		summarizeBy: sum
+		sourceColumn: budget_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column reward_per_user_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 07d0c89b-2504-4807-b534-a64c3f7dbdb9
+		summarizeBy: sum
+		sourceColumn: reward_per_user_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition raw_campaigns = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\raw\raw_campaigns.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"campaign_id", type text}, {"campaign_name", type text}, {"campaign_type", type text}, {"target_segment", type text}, {"channel", type text}, {"start_date", type date}, {"end_date", type date}, {"budget_vnd", Int64.Type}, {"reward_per_user_vnd", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

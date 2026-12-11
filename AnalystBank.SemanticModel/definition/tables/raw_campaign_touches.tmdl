@@ -1,0 +1,72 @@
+table raw_campaign_touches
+	lineageTag: e947e4a4-cb98-428c-aeab-8b5bbcb451a9
+
+	column touch_id
+		dataType: string
+		lineageTag: cd40da65-bf24-4c7f-8490-b0d123e7a292
+		summarizeBy: none
+		sourceColumn: touch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 665b936f-62e6-4c31-bc78-82837f71b690
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: 3b13f4c8-9325-4fea-b524-c4e98e07a550
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column touch_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cc037a81-8c7a-4629-956d-26f99ea01d16
+		summarizeBy: none
+		sourceColumn: touch_date
+
+		variation Variation
+			isDefault
+			relationship: cabc6cd5-c21f-4e88-99c1-e3845f61e17c
+			defaultHierarchy: LocalDateTable_b5f044aa-601d-4869-aa05-51fa13de2c55.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: 53aca0be-678c-47fe-ac93-0c118cb7fc2e
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column reward_amount_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 09bf0ced-1572-42db-874d-e2c63621747e
+		summarizeBy: sum
+		sourceColumn: reward_amount_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition raw_campaign_touches = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\raw\raw_campaign_touches.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"touch_id", type text}, {"customer_id", type text}, {"campaign_id", type text}, {"touch_date", type date}, {"status", type text}, {"reward_amount_vnd", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

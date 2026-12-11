@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "de3a655d6d0b516ea0d8",
+  "position": {
+    "x": 1520,
+    "y": 128,
+    "z": 800,
+    "height": 136,
+    "width": 376,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Net LTV (Bn VND)"
+                }
+              },
+              "queryRef": "_Measures.Total Net LTV (Bn VND)",
+              "nativeQueryRef": "Total Net LTV (Bn VND)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

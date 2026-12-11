@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b73d7404d3cc58f6b33d",
+  "position": {
+    "x": 398,
+    "y": 128,
+    "z": 500,
+    "height": 136,
+    "width": 356,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "KYC Pass Rate %"
+                }
+              },
+              "queryRef": "_Measures.KYC Pass Rate %",
+              "nativeQueryRef": "KYC Pass Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

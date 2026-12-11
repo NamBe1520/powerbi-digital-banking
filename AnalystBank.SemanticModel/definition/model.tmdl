@@ -1,0 +1,47 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["raw_app_events","raw_campaign_touches","raw_campaigns","raw_customer_support_tickets","raw_customers","raw_products_holdings","raw_transactions","dim_month","mart_campaign_performance","mart_cohort_retention","mart_customer_360","mart_monthly_txn_summary","mart_onboarding_funnel","dim_channel"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table raw_app_events
+ref table DateTableTemplate_687fe5ab-97af-4ec4-a984-a1204a8645b2
+ref table LocalDateTable_02af242d-dc51-4217-813a-d86ca2b688d2
+ref table LocalDateTable_b308121b-e2b2-483a-8405-8a187eb8c4af
+ref table raw_campaign_touches
+ref table LocalDateTable_b5f044aa-601d-4869-aa05-51fa13de2c55
+ref table raw_campaigns
+ref table LocalDateTable_b33cab35-5269-40d3-b883-6a1e848bd6c4
+ref table LocalDateTable_cf9149d6-3a0f-4163-ba35-567b404373d5
+ref table raw_customer_support_tickets
+ref table LocalDateTable_8bafaef2-7f18-4865-ab74-dc85aa3f3d40
+ref table raw_customers
+ref table LocalDateTable_fc61dba2-19ad-4db8-afdb-a7eb994ddf2b
+ref table raw_products_holdings
+ref table LocalDateTable_370474f6-9edb-4fd2-a7d1-a6aacd9e3f47
+ref table raw_transactions
+ref table LocalDateTable_1a9e5465-547b-4fb9-908f-507df963b980
+ref table dim_month
+ref table LocalDateTable_14de1516-a4fa-427b-bfb6-271d42ad21ca
+ref table mart_campaign_performance
+ref table mart_cohort_retention
+ref table mart_customer_360
+ref table LocalDateTable_c303022c-4e30-467b-aa94-c4cc8e826b0a
+ref table LocalDateTable_b3b27c95-25c5-4aed-9d2d-e3f3472d307b
+ref table LocalDateTable_bbceba4c-a664-4b6d-8f77-2f6d8f014a1e
+ref table mart_monthly_txn_summary
+ref table mart_onboarding_funnel
+ref table dim_channel
+ref table _Measures
+
+ref cultureInfo en-US
+

@@ -1,0 +1,183 @@
+// ============================================================================
+// DAX MEASURES PACK - TPBank Digital Banking Analytics
+// Huong dan: Tao 1 bang rong ten la `_Measures` (Enter Data -> Load)
+// roi lan luot tao tung Measure duoi day bang New Measure.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// NHOM 1: KPI KHACH HANG & FUNNEL (Trang 1)
+// ----------------------------------------------------------------------------
+
+Total Users =
+COUNTROWS ( mart_customer_360 )
+
+Verified Users =
+CALCULATE (
+    COUNTROWS ( mart_customer_360 ),
+    mart_customer_360[kyc_status] = "Verified"
+)
+
+KYC Pass Rate % =
+DIVIDE ( [Verified Users], [Total Users], 0 )
+
+Activated Users =
+CALCULATE (
+    COUNTROWS ( mart_customer_360 ),
+    mart_customer_360[total_success_txns] >= 1
+)
+
+Activation Rate % =
+DIVIDE ( [Activated Users], [Total Users], 0 )
+
+Funnel Users =
+SUM ( mart_onboarding_funnel[users] )
+
+Credit Card Penetration % =
+DIVIDE (
+    CALCULATE (
+        COUNTROWS ( mart_customer_360 ),
+        mart_customer_360[has_credit_card] = 1
+    ),
+    [Total Users],
+    0
+)
+
+Online Savings Penetration % =
+DIVIDE (
+    CALCULATE (
+        COUNTROWS ( mart_customer_360 ),
+        mart_customer_360[has_online_savings] = 1
+    ),
+    [Total Users],
+    0
+)
+
+
+// ----------------------------------------------------------------------------
+// NHOM 2: UNIT ECONOMICS & VOUCHER HUNTERS (Trang 1 & Trang 2)
+// ----------------------------------------------------------------------------
+
+Gross Revenue (Bn VND) =
+DIVIDE (
+    SUM ( mart_customer_360[total_txn_revenue_vnd] )
+        + SUM ( mart_customer_360[est_annual_nii_vnd] ),
+    1000000000,
+    0
+)
+
+Promo & Cashback Cost (Bn VND) =
+DIVIDE (
+    SUM ( mart_customer_360[total_txn_cashback_vnd] )
+        + SUM ( mart_customer_360[total_campaign_reward_vnd] ),
+    1000000000,
+    0
+)
+
+Total Net LTV (Bn VND) =
+DIVIDE ( SUM ( mart_customer_360[net_ltv_proxy_vnd] ), 1000000000, 0 )
+
+Avg Net LTV (M VND) =
+DIVIDE ( AVERAGE ( mart_customer_360[net_ltv_proxy_vnd] ), 1000000, 0 )
+
+Voucher Hunter Users =
+CALCULATE (
+    COUNTROWS ( mart_customer_360 ),
+    mart_customer_360[customer_segment] = "Voucher Hunter (Negative ROI)"
+)
+
+Voucher Hunter Share % =
+DIVIDE ( [Voucher Hunter Users], [Total Users], 0 )
+
+Voucher Hunter Promo Burn (M VND) =
+DIVIDE (
+    CALCULATE (
+        SUM ( mart_customer_360[total_txn_cashback_vnd] )
+            + SUM ( mart_customer_360[total_campaign_reward_vnd] ),
+        mart_customer_360[customer_segment] = "Voucher Hunter (Negative ROI)"
+    ),
+    1000000,
+    0
+)
+
+
+// ----------------------------------------------------------------------------
+// NHOM 3: AHA! MOMENT & COHORT RETENTION (Trang 2)
+// ----------------------------------------------------------------------------
+
+Active Last 60D % =
+DIVIDE (
+    CALCULATE (
+        COUNTROWS ( mart_customer_360 ),
+        mart_customer_360[kyc_status] = "Verified",
+        mart_customer_360[recency_days] <= 60
+    ),
+    [Verified Users],
+    0
+)
+
+Aha! Hit Rate % =
+DIVIDE (
+    CALCULATE (
+        COUNTROWS ( mart_customer_360 ),
+        mart_customer_360[kyc_status] = "Verified",
+        mart_customer_360[hit_aha_moment] = 1
+    ),
+    [Verified Users],
+    0
+)
+
+Aha! LTV Lift (x) =
+VAR LTV_Aha =
+    CALCULATE (
+        AVERAGE ( mart_customer_360[net_ltv_proxy_vnd] ),
+        mart_customer_360[kyc_status] = "Verified",
+        mart_customer_360[hit_aha_moment] = 1
+    )
+VAR LTV_NonAha =
+    CALCULATE (
+        AVERAGE ( mart_customer_360[net_ltv_proxy_vnd] ),
+        mart_customer_360[kyc_status] = "Verified",
+        mart_customer_360[hit_aha_moment] = 0
+    )
+RETURN
+    DIVIDE ( LTV_Aha, LTV_NonAha, 0 )
+
+Cohort Retention Rate % =
+DIVIDE (
+    AVERAGE ( mart_cohort_retention[retention_pct] ),
+    100,
+    0
+)
+
+
+// ----------------------------------------------------------------------------
+// NHOM 4: GIAO DICH & VAN HANH (Trang 3 - Operational Friction)
+// ----------------------------------------------------------------------------
+
+Total Txn Volume =
+SUM ( mart_monthly_txn_summary[txn_count] )
+
+Successful GMV (Bn VND) =
+DIVIDE (
+    CALCULATE (
+        SUM ( mart_monthly_txn_summary[total_amount_vnd] ),
+        mart_monthly_txn_summary[status] = "SUCCESS"
+    ),
+    1000000000,
+    0
+)
+
+Failed Txn Volume =
+CALCULATE (
+    SUM ( mart_monthly_txn_summary[txn_count] ),
+    mart_monthly_txn_summary[status] = "FAILED"
+)
+
+Txn Failure Rate % =
+DIVIDE ( [Failed Txn Volume], [Total Txn Volume], 0 )
+
+Bill Payment Failure Rate % =
+CALCULATE (
+    [Txn Failure Rate %],
+    mart_monthly_txn_summary[transaction_type] = "BILL_PAYMENT"
+)

@@ -1,0 +1,80 @@
+table raw_customer_support_tickets
+	lineageTag: 23abb4fa-2621-4e92-b55e-6020d52acf73
+
+	column ticket_id
+		dataType: string
+		lineageTag: 97e11b30-0de3-4ef8-ab6b-306286ea03db
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: e111981f-f58f-492c-9066-d12996fd0ccb
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 26b7be31-9a56-4c62-86c7-41fcc7f7df19
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 70a64120-3ddf-4336-972d-b6dd173432ce
+			defaultHierarchy: LocalDateTable_8bafaef2-7f18-4865-ab74-dc85aa3f3d40.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 49ac6bd5-be9c-4119-9cfc-c9bf23e7b776
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 3211a18b-f087-424b-84b6-6883edb97c4c
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolution_hours
+		dataType: double
+		lineageTag: 1ed269b9-49b8-4292-88d1-f738f954acde
+		summarizeBy: sum
+		sourceColumn: resolution_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column csat_score
+		dataType: int64
+		formatString: 0
+		lineageTag: fb99b835-20bb-4490-b8c1-88ac26e0385d
+		summarizeBy: sum
+		sourceColumn: csat_score
+
+		annotation SummarizationSetBy = Automatic
+
+	partition raw_customer_support_tickets = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\raw\raw_customer_support_tickets.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ticket_id", type text}, {"customer_id", type text}, {"created_at", type datetime}, {"category", type text}, {"channel", type text}, {"resolution_hours", type number}, {"csat_score", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

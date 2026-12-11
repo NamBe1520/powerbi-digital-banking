@@ -1,0 +1,375 @@
+table _Measures
+	lineageTag: 3abd37e0-8d65-49d4-ac5e-5d3ff3bc0cb2
+
+	/// Tổng số khách hàng duy nhất trong mart_customer_360
+	measure 'Total Users' = COUNTROWS ( mart_customer_360 )
+		formatString: #,##0
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 935c0c4c-5753-4357-8f16-890683873ef8
+
+	/// Số khách hàng đã hoàn tất eKYC (kyc_status = Verified)
+	measure 'Verified Users' = CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[kyc_status] = "Verified" )
+		formatString: #,##0
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 1f795d2e-8100-44f4-9936-8ac70ead1f4e
+
+	/// Tỷ lệ hoàn tất KYC trên tổng khách hàng đăng ký
+	measure 'KYC Pass Rate %' = DIVIDE ( [Verified Users], [Total Users], 0 )
+		formatString: 0.0%
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 01651a6e-62da-4ea9-995a-3882b1d41d43
+
+	/// Số khách hàng có ít nhất 1 giao dịch thành công
+	measure 'Activated Users' = CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[total_success_txns] >= 1 )
+		formatString: #,##0
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 1e7b0539-3d37-48d6-a22f-cc2885081717
+
+	/// Tỷ lệ kích hoạt giao dịch đầu tiên trên tổng khách hàng
+	measure 'Activation Rate %' = DIVIDE ( [Activated Users], [Total Users], 0 )
+		formatString: 0.0%
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 23557ce0-d41e-4d9c-ba69-02d3d83365bc
+
+	/// Số lượng khách hàng ở từng bước trong Onboarding Funnel
+	measure 'Funnel Users' = SUM ( mart_onboarding_funnel[users] )
+		formatString: #,##0
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 113b3962-9cb5-4d21-8a10-f1aa152658d7
+
+	/// Tỷ lệ chuyển đổi so với bước 1. App Open trong Funnel
+	measure 'Funnel Conversion vs App Open %' =
+			VAR AppOpenUsers = CALCULATE ( SUM ( mart_onboarding_funnel[users] ), ALL ( mart_onboarding_funnel[funnel_step], mart_onboarding_funnel[step_order] ), mart_onboarding_funnel[step_order] = 1 )
+			RETURN DIVIDE ( [Funnel Users], AppOpenUsers, 0 )
+		formatString: 0.0%
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 2555fee7-fc75-4491-8eaa-044b252080e6
+
+	/// Tỷ lệ sở hữu Thẻ tín dụng trên tổng khách hàng
+	measure 'Credit Card Penetration %' = DIVIDE ( CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[has_credit_card] = 1 ), [Total Users], 0 )
+		formatString: 0.0%
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 775ba9d9-b860-4ac7-bb58-5b741b958f0e
+
+	/// Tỷ lệ sở hữu Tiết kiệm Online trên tổng khách hàng
+	measure 'Online Savings Penetration %' = DIVIDE ( CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[has_online_savings] = 1 ), [Total Users], 0 )
+		formatString: 0.0%
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: e9ea3e82-2666-4ef3-9d5f-826df8c7887b
+
+	/// Tỷ lệ sở hữu Vay tiêu dùng số trên tổng khách hàng
+	measure 'Consumer Loan Penetration %' = DIVIDE ( CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[has_consumer_loan] = 1 ), [Total Users], 0 )
+		formatString: 0.0%
+		displayFolder: 01. Acquisition & Funnel
+		lineageTag: 34a44a96-e338-4412-916a-c1ffd1bf62d3
+
+	/// Số khách hàng Verified đạt mốc Aha! (>=3 giao dịch QR/Bill trong 14 ngày đầu)
+	measure 'Hit Users' = CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[kyc_status] = "Verified", mart_customer_360[hit_aha_moment] = 1 )
+		formatString: #,##0
+		displayFolder: 02. Moment & Retention
+		lineageTag: 5b511642-b080-4987-a3fb-135bba67bd27
+
+	/// Tỷ lệ đạt Aha! Moment trên tổng khách hàng Verified
+	measure 'Hit Rate %' = DIVIDE ( [Hit Users], [Verified Users], 0 )
+		formatString: 0.0%
+		displayFolder: 02. Moment & Retention
+		lineageTag: 7b218522-72f5-44ad-bcd7-125fadc7c0f1
+
+	/// Tỷ lệ khách hàng Verified còn hoạt động trong 60 ngày gần nhất
+	measure 'Active Last 60D %' = DIVIDE ( CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[kyc_status] = "Verified", mart_customer_360[recency_days] <= 60 ), [Verified Users], 0 )
+		formatString: 0.0%
+		displayFolder: 02. Moment & Retention
+		lineageTag: e285a0fa-42d4-43c0-8991-e0ca6159613a
+
+	/// Avg Net LTV (triệu VND) của nhóm Verified đạt Aha! Moment
+	measure 'AAvg Net LTV (M VND)' = DIVIDE ( CALCULATE ( AVERAGE ( mart_customer_360[net_ltv_proxy_vnd] ), mart_customer_360[kyc_status] = "Verified", mart_customer_360[hit_aha_moment] = 1 ), 1000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 02. Moment & Retention
+		lineageTag: 3f229383-dd4a-41ac-adeb-5ea1d15e02b5
+
+	/// Avg Net LTV (triệu VND) của nhóm Verified chưa đạt Aha! Moment
+	measure 'Non-Aha Avg Net LTV (M VND)' = DIVIDE ( CALCULATE ( AVERAGE ( mart_customer_360[net_ltv_proxy_vnd] ), mart_customer_360[kyc_status] = "Verified", mart_customer_360[hit_aha_moment] = 0 ), 1000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 02. Moment & Retention
+		lineageTag: 06781faa-7b19-4625-82b3-89b926a7bfdf
+
+	/// Hệ số nhân Net LTV của nhóm đạt Aha! so với nhóm chưa đạt Aha! (trên tập Verified)
+	measure 'LTV Lift (x)' = DIVIDE ( [AAvg Net LTV (M VND)], [Non-Aha Avg Net LTV (M VND)], 0 )
+		formatString: 0.0"x"
+		displayFolder: 02. Moment & Retention
+		lineageTag: bfd16dd3-3981-4891-beaa-522dabd512bd
+
+	/// Tỷ lệ giữ chân theo cohort (MOB)
+	measure 'Cohort Retention Rate %' = DIVIDE ( AVERAGE ( mart_cohort_retention[retention_pct] ), 100, 0 )
+		formatString: 0.0%
+		displayFolder: 02. Moment & Retention
+		lineageTag: e3e3ab82-3007-4474-a3cd-032ec7e0aa87
+
+	/// Tỷ lệ giữ chân trung bình ở tháng thứ 3 (M3)
+	measure 'M3 Retention Rate %' = CALCULATE ( [Cohort Retention Rate %], mart_cohort_retention[month_number] = 3 )
+		formatString: 0.0%
+		displayFolder: 02. Moment & Retention
+		lineageTag: 8d602a14-208d-4976-be6d-f5f0055b59a4
+
+	/// Tỷ lệ giữ chân trung bình ở tháng thứ 6 (M6)
+	measure 'M6 Retention Rate %' = CALCULATE ( [Cohort Retention Rate %], mart_cohort_retention[month_number] = 6 )
+		formatString: 0.0%
+		displayFolder: 02. Moment & Retention
+		lineageTag: 2d430890-adcd-48bf-a057-0964ad67223a
+
+	/// Tổng doanh thu gộp từ phí giao dịch + NII ước tính (Tỷ VND)
+	measure 'Gross Revenue (Bn VND)' = DIVIDE ( SUM ( mart_customer_360[total_txn_revenue_vnd] ) + SUM ( mart_customer_360[est_annual_nii_vnd] ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: e903da03-a265-45c5-85a1-26f3150839b4
+
+	/// Doanh thu phí giao dịch (Tỷ VND)
+	measure 'Txn Revenue (Bn VND)' = DIVIDE ( SUM ( mart_customer_360[total_txn_revenue_vnd] ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: 03f56400-b30f-4a69-a40a-3bcf4f3a0376
+
+	/// Thu nhập lãi thuần ước tính hằng năm từ sản phẩm nắm giữ (Tỷ VND)
+	measure 'Est Annual NII (Bn VND)' = DIVIDE ( SUM ( mart_customer_360[est_annual_nii_vnd] ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: 63244fd4-a99c-4261-88e1-37ead51e61b1
+
+	/// Tổng chi phí cashback giao dịch và thưởng chiến dịch (Tỷ VND)
+	measure 'Promo & Cashback Cost (Bn VND)' = DIVIDE ( SUM ( mart_customer_360[total_txn_cashback_vnd] ) + SUM ( mart_customer_360[total_campaign_reward_vnd] ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: d82a2ef8-806b-4e13-9b3a-5183dd37afac
+
+	/// Tỷ trọng chi phí khuyến mãi trên tổng doanh thu gộp
+	measure 'Promo-to-Revenue Ratio %' = DIVIDE ( [Promo & Cashback Cost (Bn VND)], [Gross Revenue (Bn VND)], 0 )
+		formatString: 0.0%
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: a9bccf17-531a-41f6-8eed-832f3c514873
+
+	/// Tổng giá trị Net LTV toàn tập (Tỷ VND)
+	measure 'Total Net LTV (Bn VND)' = DIVIDE ( SUM ( mart_customer_360[net_ltv_proxy_vnd] ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: 781fee57-7e43-418f-ae02-f2de97d455af
+
+	/// Net LTV trung bình mỗi khách hàng (Triệu VND)
+	measure 'Avg Net LTV (M VND)' = DIVIDE ( AVERAGE ( mart_customer_360[net_ltv_proxy_vnd] ), 1000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: 4e9e71d2-75f5-4b2a-aad8-7274160be34d
+
+	/// Số lượng khách hàng thuộc nhóm Voucher Hunter (Negative ROI)
+	measure 'Voucher Hunter Users' = CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[customer_segment] = "Voucher Hunter (Negative ROI)" )
+		formatString: #,##0
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: 3edfb1d0-c7d5-47c2-92e2-e1faac6b9ccb
+
+	/// Tỷ trọng nhóm Voucher Hunter trên tổng khách hàng
+	measure 'Voucher Hunter Share %' = DIVIDE ( [Voucher Hunter Users], [Total Users], 0 )
+		formatString: 0.0%
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: d277426c-8bd3-439e-8939-e421711db4ff
+
+	/// Tổng chi phí khuyến mãi nhóm Voucher Hunter tiêu tốn (Triệu VND)
+	measure 'Voucher Hunter Promo Burn (M VND)' = DIVIDE ( CALCULATE ( SUM ( mart_customer_360[total_txn_cashback_vnd] ) + SUM ( mart_customer_360[total_campaign_reward_vnd] ), mart_customer_360[customer_segment] = "Voucher Hunter (Negative ROI)" ), 1000000, 0 )
+		formatString: #,##0.0
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: d2188570-f0d6-4544-8b9d-3d6f3b864e02
+
+	/// Số lượng khách hàng Core High-LTV Champion
+	measure 'Core Champion Users' = CALCULATE ( COUNTROWS ( mart_customer_360 ), mart_customer_360[customer_segment] = "Core High-LTV Champion" )
+		formatString: #,##0
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: c13f0599-7116-4be9-a98a-b2dea28a6713
+
+	/// Tỷ trọng đóng góp Net LTV của nhóm Core High-LTV Champion
+	measure 'Core Champion Net LTV Share %' =
+			VAR ChampionLTV = CALCULATE ( [Total Net LTV (Bn VND)], mart_customer_360[customer_segment] = "Core High-LTV Champion" )
+			VAR AllLTV = CALCULATE ( [Total Net LTV (Bn VND)], ALL ( mart_customer_360[customer_segment] ) )
+			RETURN DIVIDE ( ChampionLTV, AllLTV, 0 )
+		formatString: 0.0%
+		displayFolder: 03. Unit Economics & LTV
+		lineageTag: 0bb7ade6-c25f-4bf6-962b-a9473a90e122
+
+	/// Tổng số lượng giao dịch (gồm cả thành công và lỗi)
+	measure 'Total Txn Volume' = SUM ( mart_monthly_txn_summary[txn_count] )
+		formatString: #,##0
+		displayFolder: 04. Transactions & Operations
+		lineageTag: 3c2e75db-d26c-4935-9cee-93fe7cab5c81
+
+	/// Số lượng giao dịch thành công
+	measure 'Successful Txn Volume' = CALCULATE ( SUM ( mart_monthly_txn_summary[txn_count] ), mart_monthly_txn_summary[status] = "SUCCESS" )
+		formatString: #,##0
+		displayFolder: 04. Transactions & Operations
+		lineageTag: 537f44a6-4520-4ca1-aea1-864578add31c
+
+	/// Số lượng giao dịch thất bại (status = FAILED)
+	measure 'Failed Txn Volume' = CALCULATE ( SUM ( mart_monthly_txn_summary[txn_count] ), mart_monthly_txn_summary[status] = "FAILED" )
+		formatString: #,##0
+		displayFolder: 04. Transactions & Operations
+		lineageTag: 393bed9a-d1ad-4c56-8e26-989209490661
+
+	/// Tỷ lệ giao dịch thất bại trên tổng số giao dịch
+	measure 'Txn Failure Rate %' = DIVIDE ( [Failed Txn Volume], [Total Txn Volume], 0 )
+		formatString: 0.00%
+		displayFolder: 04. Transactions & Operations
+		lineageTag: added563-6520-49f1-9459-1f6cbe52f66e
+
+	/// Tỷ lệ giao dịch thất bại riêng cho loại BILL_PAYMENT
+	measure 'Bill Payment Failure Rate %' = CALCULATE ( [Txn Failure Rate %], mart_monthly_txn_summary[transaction_type] = "BILL_PAYMENT" )
+		formatString: 0.00%
+		displayFolder: 04. Transactions & Operations
+		lineageTag: 444555fa-2058-4e93-981d-b6f0f2e935f8
+
+	/// Tổng giá trị giao dịch thành công GMV (Tỷ VND)
+	measure 'Successful GMV (Bn VND)' = DIVIDE ( CALCULATE ( SUM ( mart_monthly_txn_summary[total_amount_vnd] ), mart_monthly_txn_summary[status] = "SUCCESS" ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 04. Transactions & Operations
+		lineageTag: 347d90ff-b93a-4d18-ac5e-552aabcf07b4
+
+	/// Giá trị giao dịch thành công trung bình mỗi giao dịch (Nghìn VND)
+	measure 'Avg Txn Value (K VND)' = DIVIDE ( CALCULATE ( SUM ( mart_monthly_txn_summary[total_amount_vnd] ), mart_monthly_txn_summary[status] = "SUCCESS" ), [Successful Txn Volume] * 1000, 0 )
+		formatString: #,##0.0
+		displayFolder: 04. Transactions & Operations
+		lineageTag: f8a4cf76-4db9-42cb-99e7-3ce8393a311c
+
+	/// Tăng trưởng GMV thành công so với tháng trước (MoM %)
+	measure 'GMV MoM Growth %' =
+			VAR CurrentMonth = MAX ( dim_month[year_month] )
+			VAR PrevMonth = EDATE ( CurrentMonth, -1 )
+			VAR CurrentGMV = [Successful GMV (Bn VND)]
+			VAR PrevGMV = CALCULATE ( [Successful GMV (Bn VND)], ALL ( dim_month ), dim_month[year_month] = PrevMonth )
+			RETURN IF ( NOT ISBLANK ( PrevGMV ) && PrevGMV > 0, DIVIDE ( CurrentGMV - PrevGMV, PrevGMV, 0 ), BLANK () )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04. Transactions & Operations
+		lineageTag: 158b78ce-cd74-4497-8a31-d12d7445e4c4
+
+	/// Số lượng tài khoản/sản phẩm đang hoạt động (ACTIVE)
+	measure 'Active Product Holdings' = CALCULATE ( COUNTROWS ( raw_products_holdings ), raw_products_holdings[status] = "ACTIVE" )
+		formatString: #,##0
+		displayFolder: 05. Product Holdings & AUM
+		lineageTag: 9f67d693-ef04-4f0d-b532-b38586926b00
+
+	/// Số lượng tài khoản CASA không hoạt động (DORMANT)
+	measure 'Dormant CASA Accounts' = CALCULATE ( COUNTROWS ( raw_products_holdings ), raw_products_holdings[product_type] = "CASA", raw_products_holdings[status] = "DORMANT" )
+		formatString: #,##0
+		displayFolder: 05. Product Holdings & AUM
+		lineageTag: 3ee66c93-10be-4a21-b03a-fa8f859c148f
+
+	/// Tỷ lệ tài khoản CASA rơi vào trạng thái DORMANT
+	measure 'CASA Dormancy Rate %' =
+			VAR TotalCASA = CALCULATE ( COUNTROWS ( raw_products_holdings ), raw_products_holdings[product_type] = "CASA" )
+			RETURN DIVIDE ( [Dormant CASA Accounts], TotalCASA, 0 )
+		formatString: 0.0%
+		displayFolder: 05. Product Holdings & AUM
+		lineageTag: 2945fe0e-57fe-4b2f-9ca4-f21972c262f1
+
+	/// Tổng số dư/AUM hiện tại của các sản phẩm đang hoạt động (Tỷ VND)
+	measure 'Total AUM Balance (Bn VND)' = DIVIDE ( CALCULATE ( SUM ( raw_products_holdings[current_balance_vnd] ), raw_products_holdings[status] = "ACTIVE" ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 05. Product Holdings & AUM
+		lineageTag: a8bf5ebf-d753-4c90-b571-c2ec5d3d1905
+
+	/// Số dư CASA đang hoạt động (Tỷ VND)
+	measure 'Active CASA Balance (Bn VND)' = DIVIDE ( CALCULATE ( SUM ( raw_products_holdings[current_balance_vnd] ), raw_products_holdings[product_type] = "CASA", raw_products_holdings[status] = "ACTIVE" ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 05. Product Holdings & AUM
+		lineageTag: 3b21a60d-952c-461a-a54c-000d286cb889
+
+	/// Số dư Tiết kiệm Online đang hoạt động (Tỷ VND)
+	measure 'Online Savings Balance (Bn VND)' = DIVIDE ( CALCULATE ( SUM ( raw_products_holdings[current_balance_vnd] ), raw_products_holdings[product_type] = "ONLINE_SAVINGS", raw_products_holdings[status] = "ACTIVE" ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 05. Product Holdings & AUM
+		lineageTag: 8bf6b275-4987-47cb-8a93-353881a66b38
+
+	/// Dư nợ Thẻ tín dụng đang hoạt động (Tỷ VND)
+	measure 'Credit Card Balance (Bn VND)' = DIVIDE ( CALCULATE ( SUM ( raw_products_holdings[current_balance_vnd] ), raw_products_holdings[product_type] = "CREDIT_CARD", raw_products_holdings[status] = "ACTIVE" ), 1000000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 05. Product Holdings & AUM
+		lineageTag: 92af49ea-bb12-4c9f-9922-af823e2f51f7
+
+	/// Biên lãi suất trung bình hằng năm của sản phẩm đang hoạt động
+	measure 'Avg Interest Spread %' = DIVIDE ( CALCULATE ( AVERAGE ( raw_products_holdings[interest_spread_annual_pct] ), raw_products_holdings[status] = "ACTIVE" ), 100, 0 )
+		formatString: 0.00%
+		displayFolder: 05. Product Holdings & AUM
+		lineageTag: a05d5cc1-7c48-48fd-a556-baf0061d5422
+
+	/// Tổng ngân sách chiến dịch dự kiến (Triệu VND)
+	measure 'Campaign Budget (M VND)' = DIVIDE ( SUM ( raw_campaigns[budget_vnd] ), 1000000, 0 )
+		formatString: #,##0.0
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: 22ff5d31-e518-4d82-a4c8-ef1911df4350
+
+	/// Tổng chi phí thưởng chiến dịch thực chi (Triệu VND)
+	measure 'Campaign Reward Spent (M VND)' = SUM ( mart_campaign_performance[reward_spent_m_vnd] )
+		formatString: #,##0.0
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: b2d88b05-6ad0-4f3f-9a58-1a1a808dcf72
+
+	/// Tổng lượt tiếp cận chiến dịch trong raw_campaign_touches
+	measure 'Campaign Touches' = COUNTROWS ( raw_campaign_touches )
+		formatString: #,##0
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: fa5b1625-b423-4d6b-8372-8acf811b5466
+
+	/// Tỷ lệ lượt tiếp cận được nhận thưởng chiến dịch
+	measure 'Campaign Rewarded Rate %' = DIVIDE ( CALCULATE ( COUNTROWS ( raw_campaign_touches ), raw_campaign_touches[status] = "Rewarded" ), [Campaign Touches], 0 )
+		formatString: 0.0%
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: d8324d21-312c-4f1c-8c10-e68c13c88c1d
+
+	/// Tỷ trọng Voucher Hunter trung bình trong chiến dịch
+	measure 'Campaign Voucher Hunter %' = DIVIDE ( AVERAGE ( mart_campaign_performance[voucher_hunter_share_pct] ), 100, 0 )
+		formatString: 0.0%
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: d54373ff-98f7-46c9-b02e-00f1934af3ac
+
+	/// Net LTV trung bình của người tham gia chiến dịch (Triệu VND)
+	measure 'Campaign Avg Net LTV (M VND)' = DIVIDE ( AVERAGE ( mart_campaign_performance[avg_participant_net_ltv_vnd] ), 1000000, 0 )
+		formatString: #,##0.00
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: 1c13d6d7-82c3-42b2-abc5-b18d693ed497
+
+	/// Tổng số ticket hỗ trợ khách hàng
+	measure 'Total Support Tickets' = COUNTROWS ( raw_customer_support_tickets )
+		formatString: #,##0
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: f47cc4cf-97b2-41c3-8e11-482fa530eaa3
+
+	/// Thời gian xử lý ticket trung bình (Giờ)
+	measure 'Avg Resolution Hours' = AVERAGE ( raw_customer_support_tickets[resolution_hours] )
+		formatString: 0.00
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: 099ff570-b4c1-4066-9afc-8a971fdffece
+
+	/// Điểm hài lòng CSAT trung bình (Thang 1-5)
+	measure 'Avg CSAT Score' = AVERAGE ( raw_customer_support_tickets[csat_score] )
+		formatString: 0.00
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: 72a2bca5-91df-4c84-b3bc-4863e2d42dda
+
+	/// Điểm CSAT trung bình cho lỗi eKYC_Error
+	measure 'eKYC Error Avg CSAT' = CALCULATE ( AVERAGE ( raw_customer_support_tickets[csat_score] ), raw_customer_support_tickets[category] = "eKYC_Error" )
+		formatString: 0.00
+		displayFolder: 06. Campaigns & CSKH
+		lineageTag: 75084e35-fa33-468f-a80f-74fecc9e7dd8
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: bd92585d-0b29-411e-841e-fa89f9c739ae
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4a77fc055b5b4ee197be67abbaa4c0a0
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

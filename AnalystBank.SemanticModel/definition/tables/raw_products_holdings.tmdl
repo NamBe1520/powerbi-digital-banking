@@ -1,0 +1,99 @@
+table raw_products_holdings
+	lineageTag: 07c0af4d-dd9e-483b-8ef4-32d1a748d108
+
+	column holding_id
+		dataType: string
+		lineageTag: 1096e2a8-be15-45fa-8d5e-28bf2834ad0f
+		summarizeBy: none
+		sourceColumn: holding_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 24a5855a-0060-4dcb-8a5b-7de3288017f1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type
+		dataType: string
+		lineageTag: c4671b08-67d8-4148-9287-43015f4a8075
+		summarizeBy: none
+		sourceColumn: product_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4bcefd2-bac9-4df0-99f3-d7b5ce720780
+		summarizeBy: none
+		sourceColumn: open_date
+
+		variation Variation
+			isDefault
+			relationship: ca204e81-b6c1-44c7-ba47-4cb9ebab98d4
+			defaultHierarchy: LocalDateTable_370474f6-9edb-4fd2-a7d1-a6aacd9e3f47.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column close_date
+		dataType: string
+		lineageTag: 522c5979-2125-4771-8fc5-1ccff495bc97
+		summarizeBy: none
+		sourceColumn: close_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 92065717-5f24-474f-ad65-eb6ee905a5ca
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_balance_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: d8156db5-1a73-4a34-b16b-fcc6e4600e06
+		summarizeBy: sum
+		sourceColumn: current_balance_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_limit_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: e8cc4982-330d-4cdb-adc4-9011b8680211
+		summarizeBy: sum
+		sourceColumn: credit_limit_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column interest_spread_annual_pct
+		dataType: double
+		lineageTag: 6b576345-cc0d-4b7d-8f05-0d5518600a1a
+		summarizeBy: sum
+		sourceColumn: interest_spread_annual_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition raw_products_holdings = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\raw\raw_products_holdings.csv"), [Delimiter = ",", Columns = 9, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"holding_id", type text}, {"customer_id", type text}, {"product_type", type text}, {"open_date", type date}, {"close_date", type text}, {"status", type text}, {"current_balance_vnd", Int64.Type}, {"credit_limit_vnd", Int64.Type}, {"interest_spread_annual_pct", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2fe514f28f6254e6ada4",
+  "displayName": "4. Ops & Campaign ROI",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "5f047f9bf0e85869b115",
+    "type": "Default",
+    "parameters": []
+  }
+}

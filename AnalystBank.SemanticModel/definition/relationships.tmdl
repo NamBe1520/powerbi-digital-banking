@@ -1,0 +1,123 @@
+relationship e2422e03-4dbf-4ef5-b369-4ed7dab6e74e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_app_events.event_timestamp
+	toColumn: LocalDateTable_02af242d-dc51-4217-813a-d86ca2b688d2.Date
+
+relationship ab453131-47a5-4e4e-a637-681a46ab650e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_app_events.app_version
+	toColumn: LocalDateTable_b308121b-e2b2-483a-8405-8a187eb8c4af.Date
+
+relationship cabc6cd5-c21f-4e88-99c1-e3845f61e17c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_campaign_touches.touch_date
+	toColumn: LocalDateTable_b5f044aa-601d-4869-aa05-51fa13de2c55.Date
+
+relationship df945c02-2102-4acb-b5d8-415590cda541
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_campaigns.start_date
+	toColumn: LocalDateTable_b33cab35-5269-40d3-b883-6a1e848bd6c4.Date
+
+relationship 27861396-2f5d-4639-9119-2c30595404d4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_campaigns.end_date
+	toColumn: LocalDateTable_cf9149d6-3a0f-4163-ba35-567b404373d5.Date
+
+relationship 70a64120-3ddf-4336-972d-b6dd173432ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_customer_support_tickets.created_at
+	toColumn: LocalDateTable_8bafaef2-7f18-4865-ab74-dc85aa3f3d40.Date
+
+relationship 53b1bc07-3549-4fbe-9f4b-6c605587654a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_customers.onboarding_date
+	toColumn: LocalDateTable_fc61dba2-19ad-4db8-afdb-a7eb994ddf2b.Date
+
+relationship ca204e81-b6c1-44c7-ba47-4cb9ebab98d4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_products_holdings.open_date
+	toColumn: LocalDateTable_370474f6-9edb-4fd2-a7d1-a6aacd9e3f47.Date
+
+relationship 9b83e402-21dd-4d46-af75-49143dae6154
+	joinOnDateBehavior: datePartOnly
+	fromColumn: raw_transactions.transaction_timestamp
+	toColumn: LocalDateTable_1a9e5465-547b-4fb9-908f-507df963b980.Date
+
+relationship eaff71bc-7de0-436c-9656-4d7c26903de6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_month.year_month
+	toColumn: LocalDateTable_14de1516-a4fa-427b-bfb6-271d42ad21ca.Date
+
+relationship AutoDetected_dfb9dad0-ed9c-4f2e-92da-ac1895c35c10
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: mart_campaign_performance.campaign_id
+	toColumn: raw_campaigns.campaign_id
+
+relationship c89863da-d861-4e41-b46c-891b1dd787ef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_360.onboarding_date
+	toColumn: LocalDateTable_c303022c-4e30-467b-aa94-c4cc8e826b0a.Date
+
+relationship 769dfcc1-a103-4c1f-8acb-ba6093bfe768
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_360.first_txn_date
+	toColumn: LocalDateTable_b3b27c95-25c5-4aed-9d2d-e3f3472d307b.Date
+
+relationship f01bd79f-345d-48d8-b0c5-cbe8a08cbaaa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_360.last_txn_date
+	toColumn: LocalDateTable_bbceba4c-a664-4b6d-8f77-2f6d8f014a1e.Date
+
+relationship AutoDetected_5e9a0428-5ca7-4f11-b357-bdfc2e9cde58
+	fromColumn: raw_app_events.customer_id
+	toColumn: mart_customer_360.customer_id
+
+relationship AutoDetected_90ca1615-e916-4a22-9774-e70fc2df6b44
+	fromColumn: raw_campaign_touches.customer_id
+	toColumn: mart_customer_360.customer_id
+
+relationship AutoDetected_28832a73-59e7-4f2f-8698-3685baff72ea
+	fromColumn: raw_customer_support_tickets.customer_id
+	toColumn: mart_customer_360.customer_id
+
+relationship AutoDetected_8fcc133e-e9ae-41e2-927b-f86b2518e8ba
+	fromColumn: raw_customers.customer_id
+	toColumn: mart_customer_360.customer_id
+
+relationship AutoDetected_264da0d5-2b3e-4c44-8b34-95d6de5a1007
+	fromColumn: raw_products_holdings.customer_id
+	toColumn: mart_customer_360.customer_id
+
+relationship AutoDetected_86aaf3a4-174e-4c16-bfb7-7bdabbf5bb03
+	fromColumn: raw_transactions.customer_id
+	toColumn: mart_customer_360.customer_id
+
+relationship c4ec673b-df22-2003-6474-7315f81a696c
+	fromColumn: mart_customer_360.acquisition_channel
+	toColumn: dim_channel.acquisition_channel
+
+relationship e23fe0c3-a026-2a72-b516-3f9ffeca8e4d
+	fromColumn: mart_monthly_txn_summary.acquisition_channel
+	toColumn: dim_channel.acquisition_channel
+
+relationship 28c1d571-ec63-8936-2343-fe2b94c05d28
+	fromColumn: mart_onboarding_funnel.acquisition_channel
+	toColumn: dim_channel.acquisition_channel
+
+relationship d9e30f7c-8094-f430-c9d3-b8f6925e51e2
+	fromColumn: mart_customer_360.cohort_month
+	toColumn: dim_month.year_month
+
+relationship 020f8064-661a-6870-9fc9-3b1bbe40b0b4
+	fromColumn: mart_monthly_txn_summary.txn_month
+	toColumn: dim_month.year_month
+
+relationship 22f90d50-52f4-c5d0-9db5-d2b88d54cae7
+	fromColumn: mart_cohort_retention.cohort_month
+	toColumn: dim_month.year_month
+
+relationship Rel_CampaignTouches_Campaigns
+	fromColumn: raw_campaign_touches.campaign_id
+	toColumn: raw_campaigns.campaign_id
+

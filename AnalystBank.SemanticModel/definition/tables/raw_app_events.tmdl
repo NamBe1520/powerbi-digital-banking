@@ -1,0 +1,87 @@
+table raw_app_events
+	lineageTag: e7563acc-1909-407c-a56f-61a3df0d3b72
+
+	column event_id
+		dataType: string
+		lineageTag: d098f566-6414-4bce-8837-3fe4e3f11fa6
+		summarizeBy: none
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 4799f84c-3078-4c05-a80a-82b9dc5f3eda
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7455eb5c-ae4c-49df-955a-9f1d87b137cb
+		summarizeBy: none
+		sourceColumn: event_timestamp
+
+		variation Variation
+			isDefault
+			relationship: e2422e03-4dbf-4ef5-b369-4ed7dab6e74e
+			defaultHierarchy: LocalDateTable_02af242d-dc51-4217-813a-d86ca2b688d2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: fa07c2a8-1f8d-4556-b493-c1b9bbad5622
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_os
+		dataType: string
+		lineageTag: 40b7b5ae-5cd0-4ba6-aeb8-5facb85e85db
+		summarizeBy: none
+		sourceColumn: device_os
+
+		annotation SummarizationSetBy = Automatic
+
+	column app_version
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: a88b9696-600d-45df-9861-704c3cc22e56
+		summarizeBy: none
+		sourceColumn: app_version
+
+		variation Variation
+			isDefault
+			relationship: ab453131-47a5-4e4e-a637-681a46ab650e
+			defaultHierarchy: LocalDateTable_b308121b-e2b2-483a-8405-8a187eb8c4af.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column session_duration_sec
+		dataType: int64
+		formatString: 0
+		lineageTag: e3d2a9ed-f055-43cb-b005-2d93a626b94e
+		summarizeBy: sum
+		sourceColumn: session_duration_sec
+
+		annotation SummarizationSetBy = Automatic
+
+	partition raw_app_events = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\raw\raw_app_events.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"event_id", type text}, {"customer_id", type text}, {"event_timestamp", type datetime}, {"event_name", type text}, {"device_os", type text}, {"app_version", type date}, {"session_duration_sec", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,216 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1141.8029913661419,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 312.82781029612744,
+            "y": 709.08283176917212
+          },
+          "nodeIndex": "raw_app_events",
+          "nodeLineageTag": "e7563acc-1909-407c-a56f-61a3df0d3b72",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1405.5584661503417,
+            "y": 0
+          },
+          "nodeIndex": "raw_campaign_touches",
+          "nodeLineageTag": "e947e4a4-cb98-428c-aeab-8b5bbcb451a9",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 383.23003316628683
+          },
+          "nodeIndex": "raw_campaigns",
+          "nodeLineageTag": "ca367a23-3f61-4cf0-9f76-cabcb7c32c0d",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1090.279942961276,
+            "y": 1196.4557506454057
+          },
+          "nodeIndex": "raw_customer_support_tickets",
+          "nodeLineageTag": "23abb4fa-2621-4e92-b55e-6020d52acf73",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1380.4138215945336,
+            "y": 575.469523219438
+          },
+          "nodeIndex": "raw_customers",
+          "nodeLineageTag": "2b9518a6-822f-430e-81c4-f956327c3ac1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 359.94229892179305,
+            "y": 1172.4557506454057
+          },
+          "nodeIndex": "raw_products_holdings",
+          "nodeLineageTag": "07c0af4d-dd9e-483b-8ef4-32d1a748d108",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1073.3138032498109,
+            "y": 790.15527538344691
+          },
+          "nodeIndex": "raw_transactions",
+          "nodeLineageTag": "8f3b1b42-11b0-4944-a2e9-edeae6561e59",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1865.363057449629,
+            "y": 345.56877270054213
+          },
+          "nodeIndex": "dim_month",
+          "nodeLineageTag": "6d1ce7dc-8a15-4a2d-84f2-40fda893e248",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 2094.1844292299079,
+            "y": 694.4370303980694
+          },
+          "nodeIndex": "mart_campaign_performance",
+          "nodeLineageTag": "7d25ea40-5886-4cda-ad01-ba2ea4fbef2a",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 2646.8439566101765,
+            "y": 815.75458301207357
+          },
+          "nodeIndex": "mart_cohort_retention",
+          "nodeLineageTag": "e6971250-e297-4524-b7ad-b6f69d129d0b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2563.816563975111,
+            "y": 12.030994734073658
+          },
+          "nodeIndex": "mart_customer_360",
+          "nodeLineageTag": "cbbab233-e9b5-4b12-96fb-e7c208997cfa",
+          "size": {
+            "height": 300,
+            "width": 234.72706083937555
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 2420.3047904222344,
+            "y": 289.76823537556839
+          },
+          "nodeIndex": "mart_monthly_txn_summary",
+          "nodeLineageTag": "90ea7f83-6f68-46a5-88ee-e5d06d1314f9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2870.0746617998807,
+            "y": 279.06215143800426
+          },
+          "nodeIndex": "mart_onboarding_funnel",
+          "nodeLineageTag": "2d6a0fde-e678-48b3-b2ff-ba9d22b77ad2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 2151.274338176765,
+            "y": 180.86870260210623
+          },
+          "nodeIndex": "dim_channel",
+          "nodeLineageTag": "65107997-f99d-41ad-9c64-70f4a144ce7d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 3154.0746617998807,
+            "y": 634.22787532270286
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 55.088312498412314,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

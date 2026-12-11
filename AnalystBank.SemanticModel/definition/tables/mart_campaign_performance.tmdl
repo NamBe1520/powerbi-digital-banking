@@ -1,0 +1,86 @@
+table mart_campaign_performance
+	lineageTag: 7d25ea40-5886-4cda-ad01-ba2ea4fbef2a
+
+	column campaign_id
+		dataType: string
+		lineageTag: 9ecc6a09-606d-410d-b887-1dd928278b96
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_name
+		dataType: string
+		lineageTag: ea198b54-2b33-4400-bad7-8ca0f716f199
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_type
+		dataType: string
+		lineageTag: a7e3d04e-339a-4562-ae1b-e7fb8d408814
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column reached_users
+		dataType: int64
+		formatString: 0
+		lineageTag: 0880e67a-c2c9-4c4e-a9fd-5cff44f9d58b
+		summarizeBy: sum
+		sourceColumn: reached_users
+
+		annotation SummarizationSetBy = Automatic
+
+	column rewarded_users
+		dataType: int64
+		formatString: 0
+		lineageTag: 46c7cd71-5d7a-40cc-bf9c-8a41a0ae332b
+		summarizeBy: sum
+		sourceColumn: rewarded_users
+
+		annotation SummarizationSetBy = Automatic
+
+	column reward_spent_m_vnd
+		dataType: double
+		lineageTag: f69f0b49-518a-4b65-8c59-a0d6cf9156b0
+		summarizeBy: sum
+		sourceColumn: reward_spent_m_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column voucher_hunter_share_pct
+		dataType: double
+		lineageTag: 21686f3a-c9aa-4cc3-925e-8848b9d1a6ac
+		summarizeBy: sum
+		sourceColumn: voucher_hunter_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_participant_net_ltv_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: ac89d88b-f6e5-4673-9c17-4266ffda419c
+		summarizeBy: sum
+		sourceColumn: avg_participant_net_ltv_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_campaign_performance = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\marts\mart_campaign_performance.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"campaign_id", type text}, {"campaign_name", type text}, {"campaign_type", type text}, {"reached_users", Int64.Type}, {"rewarded_users", Int64.Type}, {"reward_spent_m_vnd", type number}, {"voucher_hunter_share_pct", type number}, {"avg_participant_net_ltv_vnd", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

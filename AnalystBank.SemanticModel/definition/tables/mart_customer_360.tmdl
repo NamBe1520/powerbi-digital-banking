@@ -1,0 +1,325 @@
+table mart_customer_360
+	lineageTag: cbbab233-e9b5-4b12-96fb-e7c208997cfa
+
+	column customer_id
+		dataType: string
+		lineageTag: 703899c9-958d-4c87-96a8-d565af4500b8
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: ba2647d1-5122-491f-8c41-c449bfb8b8de
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 667d7bae-e47a-4e3e-9690-ff50286dec29
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: 0f544a71-66d8-4c53-8df3-efd340ffbaea
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 83df200c-e62c-429d-a73a-bd33059eeceb
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupation_segment
+		dataType: string
+		lineageTag: c0aa5988-ab96-4c82-a4d7-0ea95bfb178b
+		summarizeBy: none
+		sourceColumn: occupation_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_income_tier
+		dataType: string
+		lineageTag: ba6827db-8334-45a7-8978-c000136b1e36
+		summarizeBy: none
+		sourceColumn: monthly_income_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: 1afa38f8-54f6-4995-b7ad-14a6cf3ec87c
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column onboarding_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8e2ef6b9-db99-47fd-acf0-840c16db07ed
+		summarizeBy: none
+		sourceColumn: onboarding_date
+
+		variation Variation
+			isDefault
+			relationship: c89863da-d861-4e41-b46c-891b1dd787ef
+			defaultHierarchy: LocalDateTable_c303022c-4e30-467b-aa94-c4cc8e826b0a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 688a0d75-cc42-4475-9f02-bcc60e29c785
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column kyc_status
+		dataType: string
+		lineageTag: 3ea0b574-8431-49b2-a9b5-e183746769f8
+		summarizeBy: none
+		sourceColumn: kyc_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_success_txns
+		dataType: int64
+		formatString: 0
+		lineageTag: b7dc06e2-623a-4f84-827a-11a0f7eaf17c
+		summarizeBy: sum
+		sourceColumn: total_success_txns
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_failed_txns
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b191049-35e5-4772-864a-672b11e7f53f
+		summarizeBy: sum
+		sourceColumn: total_failed_txns
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_gmv_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: f2b433d4-50cd-482a-9df5-11f74061cc7c
+		summarizeBy: sum
+		sourceColumn: total_gmv_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_txn_revenue_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 435f3766-532a-4aaf-ad21-3df24db91046
+		summarizeBy: sum
+		sourceColumn: total_txn_revenue_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_txn_cashback_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: d0dd9df6-233a-42f4-a414-5a2d9f200fe0
+		summarizeBy: sum
+		sourceColumn: total_txn_cashback_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_txn_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ba82afb1-4bc1-4611-bc49-06bd1b4bc4fe
+		summarizeBy: none
+		sourceColumn: first_txn_date
+
+		variation Variation
+			isDefault
+			relationship: 769dfcc1-a103-4c1f-8acb-ba6093bfe768
+			defaultHierarchy: LocalDateTable_b3b27c95-25c5-4aed-9d2d-e3f3472d307b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_txn_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c374865-6e8e-46f6-b23f-8fcc53e1807c
+		summarizeBy: none
+		sourceColumn: last_txn_date
+
+		variation Variation
+			isDefault
+			relationship: f01bd79f-345d-48d8-b0c5-cbe8a08cbaaa
+			defaultHierarchy: LocalDateTable_bbceba4c-a664-4b6d-8f77-2f6d8f014a1e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: a1c07bd4-511f-44fb-b7da-e1f4e04b880a
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column early_14d_qr_bill_txns
+		dataType: int64
+		formatString: 0
+		lineageTag: ba969198-a547-4904-b1ae-b5da4949575b
+		summarizeBy: sum
+		sourceColumn: early_14d_qr_bill_txns
+
+		annotation SummarizationSetBy = Automatic
+
+	column hit_aha_moment
+		dataType: int64
+		formatString: 0
+		lineageTag: 8204071f-1e93-4926-bf00-78e68c00080d
+		summarizeBy: sum
+		sourceColumn: hit_aha_moment
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_product_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8557eb7e-5a76-4cd6-b77f-14c63573b50b
+		summarizeBy: sum
+		sourceColumn: active_product_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_credit_card
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a52d37-b6cf-4d1f-bf8a-2e7102ba239d
+		summarizeBy: sum
+		sourceColumn: has_credit_card
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_online_savings
+		dataType: int64
+		formatString: 0
+		lineageTag: eaf47d24-da95-4dad-8370-9175e269a963
+		summarizeBy: sum
+		sourceColumn: has_online_savings
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_consumer_loan
+		dataType: int64
+		formatString: 0
+		lineageTag: c6f79fee-ee0c-4501-a4de-a0ef29ba9453
+		summarizeBy: sum
+		sourceColumn: has_consumer_loan
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_aum_balance_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: df6aa70d-6d91-4a9f-9202-4674660bf0f1
+		summarizeBy: sum
+		sourceColumn: total_aum_balance_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_annual_nii_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fba13e4-af25-4809-9fb6-c269b2d7ba27
+		summarizeBy: sum
+		sourceColumn: est_annual_nii_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_campaign_reward_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 819e2323-9c8e-4c04-9040-48a4041aaaa6
+		summarizeBy: sum
+		sourceColumn: total_campaign_reward_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaigns_rewarded_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: d8659fe0-7851-4ae2-b26b-346c76d67145
+		summarizeBy: sum
+		sourceColumn: campaigns_rewarded_cnt
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_ltv_proxy_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 247ab74c-4053-4b2d-ac4b-4f2272681c47
+		summarizeBy: sum
+		sourceColumn: net_ltv_proxy_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: a41b2208-a89b-4b22-802c-c8dd86aa7e83
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aha_Status_Label
+		dataType: string
+		lineageTag: da4b2695-61f9-445c-a162-e691de1fa657
+		summarizeBy: none
+		sourceColumn: Aha_Status_Label
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Clean Aha! Moment label without literal quotes
+	column 'Aha Status Clean' = IF ( mart_customer_360[hit_aha_moment] = 1, "Hit Aha! (>=3 QR/Bill 14d)", "Below Aha! (<3 txns)" )
+		dataType: string
+		lineageTag: 45a6378a-ce81-464e-a34b-368950a5b263
+		summarizeBy: none
+		sortByColumn: hit_aha_moment
+
+	partition mart_customer_360 = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\marts\mart_customer_360.csv"), [Delimiter = ",", Columns = 31, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"customer_id", type text}, {"full_name", type text}, {"gender", type text}, {"age_group", type text}, {"city", type text}, {"occupation_segment", type text}, {"monthly_income_tier", type text}, {"acquisition_channel", type text}, {"onboarding_date", type date}, {"cohort_month", type date}, {"kyc_status", type text}, {"total_success_txns", Int64.Type}, {"total_failed_txns", Int64.Type}, {"total_gmv_vnd", Int64.Type}, {"total_txn_revenue_vnd", Int64.Type}, {"total_txn_cashback_vnd", Int64.Type}, {"first_txn_date", type date}, {"last_txn_date", type date}, {"recency_days", Int64.Type}, {"early_14d_qr_bill_txns", Int64.Type}, {"hit_aha_moment", Int64.Type}, {"active_product_count", Int64.Type}, {"has_credit_card", Int64.Type}, {"has_online_savings", Int64.Type}, {"has_consumer_loan", Int64.Type}, {"total_aum_balance_vnd", Int64.Type}, {"est_annual_nii_vnd", Int64.Type}, {"total_campaign_reward_vnd", Int64.Type}, {"campaigns_rewarded_cnt", Int64.Type}, {"net_ltv_proxy_vnd", Int64.Type}, {"customer_segment", type text}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed column type", "Aha_Status_Label", each if [hit_aha_moment] = 1 then """Hit Aha! (>=3 QR/Bill 14d)""" else """Below Aha! (<3 txns)""")
+				in
+				  #"Added Conditional Column"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

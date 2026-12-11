@@ -1,0 +1,207 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b719e7e72b115b479765",
+  "position": {
+    "x": 24,
+    "y": 280,
+    "z": 800,
+    "height": 360,
+    "width": 920,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_customer_360"
+                    }
+                  },
+                  "Property": "Aha Status Clean"
+                }
+              },
+              "queryRef": "mart_customer_360.Aha Status Clean",
+              "nativeQueryRef": "Aha Status Clean",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active Last 60D %"
+                }
+              },
+              "queryRef": "_Measures.Active Last 60D %",
+              "nativeQueryRef": "Active Last 60D %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Credit Card Penetration %"
+                }
+              },
+              "queryRef": "_Measures.Credit Card Penetration %",
+              "nativeQueryRef": "Credit Card Penetration %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Online Savings Penetration %"
+                }
+              },
+              "queryRef": "_Measures.Online Savings Penetration %",
+              "nativeQueryRef": "Online Savings Penetration %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tác động của Aha! Moment tới Giữ chân 60D & Cross-Sell'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E1B2E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "83b44e182994467b5140",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart_customer_360"
+              }
+            },
+            "Property": "Aha Status Clean"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3abc4a0255b2e53821ec",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Active Last 60D %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "06b7f87b223e6964c805",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Credit Card Penetration %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fd208724285f7229a41d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Online Savings Penetration %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

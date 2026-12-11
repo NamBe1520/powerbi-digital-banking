@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "7a7a15629aaf50259c27",
+  "position": {
+    "x": 496,
+    "y": 128,
+    "z": 500,
+    "height": 136,
+    "width": 452,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Txn Failure Rate %"
+                }
+              },
+              "queryRef": "_Measures.Txn Failure Rate %",
+              "nativeQueryRef": "Txn Failure Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

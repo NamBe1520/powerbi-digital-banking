@@ -1,0 +1,40 @@
+table dim_channel
+	lineageTag: 65107997-f99d-41ad-9c64-70f4a144ce7d
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: 9b8bc09b-83da-4af2-9679-d3009ee207ce
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_group
+		dataType: string
+		lineageTag: 116f26a3-7a59-4a74-bc79-52e35def27f1
+		summarizeBy: none
+		sourceColumn: channel_group
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'acquisition_channel Hierarchy'
+		lineageTag: 6c21285d-36cc-4be2-adb1-2f5568d6f53d
+
+		level acquisition_channel
+			lineageTag: 13b38a12-5eff-4623-8548-e4e55790ba52
+			column: acquisition_channel
+
+	partition dim_channel = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\marts\dim_channel.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Column1", "acquisition_channel"}, {"Column2", "channel_group"}}),
+				    #"Removed Top Rows" = Table.Skip(#"Renamed Columns",1)
+				in
+				  #"Removed Top Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

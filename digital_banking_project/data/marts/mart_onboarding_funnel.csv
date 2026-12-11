@@ -1,0 +1,31 @@
+﻿acquisition_channel,step_order,funnel_step,users
+Digital Ads,1,1. App Open,6082
+Digital Ads,2,2. eKYC Start,6082
+Digital Ads,3,3. KYC Verified,5442
+Digital Ads,4,4. First Transaction,4643
+Digital Ads,5,5. Hit Aha! (>=3 QR/Bill 14d),1916
+Digital Ads,6,6. Cross-Sell Product,1098
+LiveBank 24/7,1,1. App Open,2931
+LiveBank 24/7,2,2. eKYC Start,2931
+LiveBank 24/7,3,3. KYC Verified,2827
+LiveBank 24/7,4,4. First Transaction,2598
+LiveBank 24/7,5,5. Hit Aha! (>=3 QR/Bill 14d),1342
+LiveBank 24/7,6,6. Cross-Sell Product,1296
+Partner Merchant QR,1,1. App Open,2021
+Partner Merchant QR,2,2. eKYC Start,2021
+Partner Merchant QR,3,3. KYC Verified,1815
+Partner Merchant QR,4,4. First Transaction,1591
+Partner Merchant QR,5,5. Hit Aha! (>=3 QR/Bill 14d),640
+Partner Merchant QR,6,6. Cross-Sell Product,593
+Referral,1,1. App Open,3985
+Referral,2,2. eKYC Start,3985
+Referral,3,3. KYC Verified,3565
+Referral,4,4. First Transaction,3264
+Referral,5,5. Hit Aha! (>=3 QR/Bill 14d),1499
+Referral,6,6. Cross-Sell Product,1441
+eKYC App,1,1. App Open,9981
+eKYC App,2,2. eKYC Start,9981
+eKYC App,3,3. KYC Verified,8989
+eKYC App,4,4. First Transaction,7858
+eKYC App,5,5. Hit Aha! (>=3 QR/Bill 14d),3175
+eKYC App,6,6. Cross-Sell Product,2933

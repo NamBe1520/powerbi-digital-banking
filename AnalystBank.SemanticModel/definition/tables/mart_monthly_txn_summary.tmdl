@@ -1,0 +1,103 @@
+table mart_monthly_txn_summary
+	lineageTag: 90ea7f83-6f68-46a5-88ee-e5d06d1314f9
+
+	column txn_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f83fc5fc-6a6f-48d8-8c50-a3b793526e71
+		summarizeBy: none
+		sourceColumn: txn_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: fe97007a-f1b6-4d11-bae0-6320131fcbdf
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 39acefd2-bc08-408c-a5e0-bb1d251032eb
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_channel
+		dataType: string
+		lineageTag: 6900e040-7f49-40e9-88ba-dddbe832548d
+		summarizeBy: none
+		sourceColumn: txn_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 7bfb1b69-da98-4e3e-baf0-c6fa404e320e
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_count
+		dataType: int64
+		formatString: 0
+		lineageTag: bd52c016-5e4e-430a-aae3-264c7d6a4c44
+		summarizeBy: sum
+		sourceColumn: txn_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_users
+		dataType: int64
+		formatString: 0
+		lineageTag: f6ececea-9ed1-472c-8279-b12b06961dbd
+		summarizeBy: sum
+		sourceColumn: active_users
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_amount_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 53e2cfad-322b-41f6-a85a-558500eb4ca8
+		summarizeBy: sum
+		sourceColumn: total_amount_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_txn_revenue_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 49a559d6-d730-4ef8-a76e-5f6d3a971faa
+		summarizeBy: sum
+		sourceColumn: gross_txn_revenue_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_cashback_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: c383eb76-edbf-48c9-b5aa-de5a5c262e45
+		summarizeBy: sum
+		sourceColumn: total_cashback_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_monthly_txn_summary = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\marts\mart_monthly_txn_summary.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"txn_month", type date}, {"acquisition_channel", type text}, {"transaction_type", type text}, {"txn_channel", type text}, {"status", type text}, {"txn_count", Int64.Type}, {"active_users", Int64.Type}, {"total_amount_vnd", Int64.Type}, {"gross_txn_revenue_vnd", Int64.Type}, {"total_cashback_vnd", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

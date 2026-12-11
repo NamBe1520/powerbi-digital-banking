@@ -1,0 +1,105 @@
+table raw_transactions
+	isHidden
+	lineageTag: 8f3b1b42-11b0-4944-a2e9-edeae6561e59
+
+	column transaction_id
+		dataType: string
+		lineageTag: c9c66622-cbeb-432e-928b-bdaec3d631da
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 151497d6-3b4f-4d1c-a112-612a476d11e7
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 93698fde-0cd3-421f-9f37-773b1d709373
+		summarizeBy: none
+		sourceColumn: transaction_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 9b83e402-21dd-4d46-af75-49143dae6154
+			defaultHierarchy: LocalDateTable_1a9e5465-547b-4fb9-908f-507df963b980.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 7ce97aea-1b42-4f6d-800c-3f9576653bb0
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchant_category
+		dataType: string
+		lineageTag: 42ea5d86-159f-400e-92b9-5d93888f126b
+		summarizeBy: none
+		sourceColumn: merchant_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 13d92edd-6e95-42c3-b1dc-fea682b501a9
+		summarizeBy: sum
+		sourceColumn: amount_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column fee_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: d2c50b91-b245-46e4-850e-742f3fd197c4
+		summarizeBy: sum
+		sourceColumn: fee_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column cashback_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d73485c-4e47-407b-a145-9d8c1108714b
+		summarizeBy: sum
+		sourceColumn: cashback_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 89233591-528a-4853-8cf0-f3a0d054c79c
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: f037bbe9-7cdf-4f61-ab12-4c2fe8acc30f
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition raw_transactions = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\raw\raw_transactions.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"transaction_id", type text}, {"customer_id", type text}, {"transaction_timestamp", type datetime}, {"transaction_type", type text}, {"merchant_category", type text}, {"amount_vnd", Int64.Type}, {"fee_vnd", Int64.Type}, {"cashback_vnd", Int64.Type}, {"channel", type text}, {"status", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

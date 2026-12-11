@@ -1,0 +1,77 @@
+table mart_cohort_retention
+	lineageTag: e6971250-e297-4524-b7ad-b6f69d129d0b
+
+	column cohort_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ccabb8be-ef41-414b-a494-b90d5503951c
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_users
+		dataType: int64
+		formatString: 0
+		lineageTag: 92e201aa-b54e-4db6-abdf-8c4dd8f85c15
+		summarizeBy: sum
+		sourceColumn: cohort_users
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a344c576-8da3-4c10-9460-a74aaeefd8e1
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_users
+		dataType: int64
+		formatString: 0
+		lineageTag: ff2e04a6-b2f6-4519-8056-78e9ef8bf6fd
+		summarizeBy: sum
+		sourceColumn: active_users
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_pct
+		dataType: double
+		lineageTag: 123f662e-bb3b-47b8-84e9-87e9ae4157da
+		summarizeBy: sum
+		sourceColumn: retention_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MOB_Label
+		dataType: string
+		lineageTag: c9c99c6e-5fd4-40ef-bcb1-9279d8f5f630
+		summarizeBy: none
+		sourceColumn: MOB_Label
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_cohort_retention = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\marts\mart_cohort_retention.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"cohort_month", type date}, {"cohort_users", Int64.Type}, {"month_number", Int64.Type}, {"active_users", Int64.Type}, {"retention_pct", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed column type", "MOB_Label", each "M" & Text.From([month_number]))
+				in
+				    #"Added Custom"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

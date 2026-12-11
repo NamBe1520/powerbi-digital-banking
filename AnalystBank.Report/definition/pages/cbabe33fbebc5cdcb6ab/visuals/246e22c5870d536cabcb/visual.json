@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "246e22c5870d536cabcb",
+  "position": {
+    "x": 24,
+    "y": 676,
+    "z": 1000,
+    "height": 380,
+    "width": 920,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_products_holdings"
+                    }
+                  },
+                  "Property": "product_type"
+                }
+              },
+              "queryRef": "raw_products_holdings.product_type",
+              "nativeQueryRef": "product_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "raw_products_holdings"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "raw_products_holdings.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active Product Holdings"
+                }
+              },
+              "queryRef": "_Measures.Active Product Holdings",
+              "nativeQueryRef": "Active Product Holdings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total AUM Balance (Bn VND)"
+                }
+              },
+              "queryRef": "_Measures.Total AUM Balance (Bn VND)",
+              "nativeQueryRef": "Total AUM Balance (Bn VND)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Interest Spread %"
+                }
+              },
+              "queryRef": "_Measures.Avg Interest Spread %",
+              "nativeQueryRef": "Avg Interest Spread %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chi tiết Danh mục Sản phẩm & Biên lãi suất'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E1B2E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "cbabe33fbebc5cdcb6ab",
+  "displayName": "3. Product AUM & CSKH",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "3cc24bee71205438b794",
+    "type": "Default",
+    "parameters": []
+  }
+}

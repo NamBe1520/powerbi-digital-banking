@@ -1,0 +1,70 @@
+table dim_month
+	lineageTag: 6d1ce7dc-8a15-4a2d-84f2-40fda893e248
+
+	column year_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 476b96dd-80fc-4df4-8e1d-c7882986b118
+		summarizeBy: none
+		sourceColumn: year_month
+
+		variation Variation
+			isDefault
+			relationship: eaff71bc-7de0-436c-9656-4d7c26903de6
+			defaultHierarchy: LocalDateTable_14de1516-a4fa-427b-bfb6-271d42ad21ca.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 77a578ce-cdd4-46b1-9963-a904ff5e69ad
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: f6ec2703-d17a-43df-8114-c295995565ef
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 27cb4ab2-7f2e-45d0-92bb-ecc6b598416a
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Formatted YYYY-MM month label for charts
+	column 'Month Label' = FORMAT ( dim_month[year_month], "yyyy-MM" )
+		dataType: string
+		lineageTag: 946b23cc-6389-4afd-b3f5-960c3654849b
+		summarizeBy: none
+		sortByColumn: year_month
+
+	/// Year and quarter label e.g. 2026-Q3
+	column Year-Quarter = dim_month[year] & "-" & dim_month[quarter]
+		dataType: string
+		lineageTag: 561430a9-57bb-4553-99e7-9489c358ce06
+		summarizeBy: none
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\TTQT\TTQT\tpbank_digital_banking_project\data\marts\dim_month.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"year_month", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"quarter", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

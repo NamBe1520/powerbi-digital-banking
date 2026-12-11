@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "48d24ff68b9a58ff9327",
+  "position": {
+    "x": 1440,
+    "y": 128,
+    "z": 700,
+    "height": 136,
+    "width": 456,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Campaign Reward Spent (M VND)"
+                }
+              },
+              "queryRef": "_Measures.Campaign Reward Spent (M VND)",
+              "nativeQueryRef": "Campaign Reward Spent (M VND)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

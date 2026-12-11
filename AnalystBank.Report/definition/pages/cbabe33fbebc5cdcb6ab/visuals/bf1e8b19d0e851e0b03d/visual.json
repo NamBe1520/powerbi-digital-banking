@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "bf1e8b19d0e851e0b03d",
+  "position": {
+    "x": 1440,
+    "y": 128,
+    "z": 700,
+    "height": 136,
+    "width": 456,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg CSAT Score"
+                }
+              },
+              "queryRef": "_Measures.Avg CSAT Score",
+              "nativeQueryRef": "Avg CSAT Score"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "TPBank Digital Banking Purple Theme",
+  "dataColors": [
+    "#5B2D90",
+    "#FF7A00",
+    "#8E44AD",
+    "#00A88F",
+    "#2E86DE",
+    "#E74C3C",
+    "#F39C12",
+    "#34495E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1E1B2E",
+  "tableAccent": "#5B2D90",
+  "good": "#00A88F",
+  "neutral": "#FF7A00",
+  "bad": "#E74C3C",
+  "maximum": "#5B2D90",
+  "center": "#A569BD",
+  "minimum": "#F4ECF7",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#5B2D90"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E1B2E"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#4A4458"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5A5568"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E8E2F0" } },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#EAE4F2" } },
+            "position": "Outer",
+            "preset": "BottomRight"
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#2D1650" } },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F7F5FA" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+﻿campaign_id,campaign_name,campaign_type,reached_users,rewarded_users,reward_spent_m_vnd,voucher_hunter_share_pct,avg_participant_net_ltv_vnd
+CMP_004,ChatPay Chuyển Tiền Nhận Quà 30K,Activation,1838,978,29.3,28.35,2196260.0
+CMP_002,Săn Deal QR Pay Hoàn Tiền 50K,Activation,1417,755,37.8,27.31,2192259.0
+CMP_011,Tết 2026 Lì Xì Số May Mắn,Retention,1245,648,22.7,27.07,2322002.0
+CMP_009,Siêu Hội QR Merchant Cuối Tuần,Activation,2653,1398,35.0,27.06,2213460.0
+CMP_001,Mở tài khoản eKYC nhận ngay 50K,Acquisition,886,445,22.3,25.73,2308933.0
+CMP_003,LiveBank 24/7 - Mở Thẻ Tặng 100K,Acquisition,2064,1082,108.2,25.48,2162500.0
+CMP_012,Khởi Động Back-to-School Sinh Viên,Acquisition,2621,1387,55.5,24.91,2297057.0
+CMP_007,Tiết Kiệm Online +0.5% Lãi Suất,Cross-sell,2822,1465,175.8,23.85,2207698.0
+CMP_010,Vay Tiêu Dùng Số - Giải Ngân Trong 5 Phút,Cross-sell,2976,1549,309.8,23.25,2276754.0
+CMP_008,Giới Thiệu Bạn Bè - Thưởng Đôi 70K,Acquisition,3065,1557,109.0,23.0,2229132.0
+CMP_005,Thanh Toán Hóa Đơn Tự Động Hoàn 40K,Retention,3130,1638,65.5,22.46,2221975.0
+CMP_006,Thẻ Tín Dụng EVO - Hoàn 10% Mua Sắm,Cross-sell,3061,1601,240.2,22.05,2222778.0

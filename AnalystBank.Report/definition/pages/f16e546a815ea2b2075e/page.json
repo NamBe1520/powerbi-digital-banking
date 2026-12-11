@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "f16e546a815ea2b2075e",
+  "displayName": "1. Executive Growth",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "61f9d92404425705ae14",
+    "type": "Default",
+    "parameters": []
+  }
+}

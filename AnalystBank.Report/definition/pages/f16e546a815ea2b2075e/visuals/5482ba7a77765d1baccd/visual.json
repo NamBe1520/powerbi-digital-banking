@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "5482ba7a77765d1baccd",
+  "position": {
+    "x": 1146,
+    "y": 128,
+    "z": 700,
+    "height": 136,
+    "width": 356,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Successful GMV (Bn VND)"
+                }
+              },
+              "queryRef": "_Measures.Successful GMV (Bn VND)",
+              "nativeQueryRef": "Successful GMV (Bn VND)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
